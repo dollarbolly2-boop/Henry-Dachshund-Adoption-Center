@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Ako Dachshund Haven</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+            background: #f8fafc;
+        }
+        .admin-sidebar {
+            width: 250px;
+            background: #1e293b;
+            color: white;
+            padding: 2rem;
+        }
+        .admin-main {
+            flex: 1;
+            padding: 3rem;
+        }
+        .admin-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        img.admin-thumb {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        .action-btns {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-small { padding: 5px 10px; font-size: 0.8rem; }
+        .btn-danger { background: #ef4444; color: white; border: none; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <h2 style="color:white; margin-bottom: 2rem;">🐾 Admin</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 1rem;"><a href="#" style="color: #cbd5e1;">Puppies</a></li>
+                <li style="margin-bottom: 1rem;"><a href="/" style="color: #cbd5e1;">View Live Site</a></li>
+            </ul>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-card" style="background: #fdfbf7; border-left: 4px solid var(--clr-primary);">
+                <h2 style="color: var(--clr-primary);">Platform Settings</h2>
+                <p class="section-subtitle" style="margin-bottom: 1rem;">Configure global platform routing and integrations.</p>
+                
+                <form id="settingsForm" style="max-width: 500px;">
+                    <div class="form-group">
+                        <label>Application Notification Email</label>
+                        <p style="font-size: 0.8rem; color: #64748b; margin-top: -5px; margin-bottom: 10px;">The designated inbox where new incoming adoption application alerts will be securely routed.</p>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="email" id="notificationEmail" required style="flex: 1;" placeholder="e.g. applications@akodachshundhaven.com">
+                            <button type="submit" class="btn btn-primary">Update Email</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="admin-card">
+                <h2>Manage Puppies</h2>
+                <p class="section-subtitle" style="margin-bottom: 1rem;">Update status, add reservations, or remove adopted dogs.</p>
+                <table id="puppyTable">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Details</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="admin-card">
+                <h2>Add New Puppy</h2>
+                <form id="addPuppyForm">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="text" id="age" placeholder="e.g. 8 Weeks" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Price</label>
+                            <input type="text" id="price" placeholder="e.g. $1,200" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Size</label>
+                            <select id="size">
+                                <option>Miniature</option>
+                                <option>Standard</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Coat Type</label>
+                            <input type="text" id="coat" placeholder="e.g. Smooth Coat" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="status">
+                                <option>Available</option>
+                                <option>Reserved</option>
+                                <option>Adopted</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 15px;">
+                        <label>Description (Personality & Info)</label>
+                        <textarea id="description" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Save Puppy</button>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h2>Incoming Applications</h2>
+                <p class="section-subtitle" style="margin-bottom: 1rem;">Review prospective adopters.</p>
+                <table id="appsTable">
+                    <thead>
+                        <tr>
+                            <th>Applicant</th>
+                            <th>Info</th>
+                            <th>Puppy</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Apps rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="admin-card">
+                <h2>Manage Success Stories (Reviews)</h2>
+                <p class="section-subtitle" style="margin-bottom: 1rem;">Edit or remove client testimonials.</p>
+                <table id="reviewsTable">
+                    <thead>
+                        <tr>
+                            <th>Reviewer</th>
+                            <th>Dog Adopted</th>
+                            <th>Rating</th>
+                            <th>Content</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Reviews rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <!-- Edit Puppy Modal -->
+    <div id="editPuppyModal" class="modal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);">
+        <div class="modal-content" style="background-color: #fefefe; margin: 5% auto; padding: 40px; border-radius: var(--radius-lg); width: 90%; max-width: 600px; box-shadow: var(--shadow-md); position: relative; max-height: 90vh; overflow-y: auto;">
+            <span class="close-puppy-modal" onclick="closeEditPuppyModal()" style="color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h2 style="margin-bottom: 20px;">Edit Puppy Info</h2>
+            <form id="editPuppyForm">
+                <input type="hidden" id="editPuppyId">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="editPuppyName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="text" id="editPuppyAge" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price</label>
+                        <input type="text" id="editPuppyPrice" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Size</label>
+                        <select id="editPuppySize">
+                            <option>Miniature</option>
+                            <option>Standard</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Coat Type</label>
+                        <input type="text" id="editPuppyCoat" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="editPuppyStatus">
+                            <option>Available</option>
+                            <option>Reserved</option>
+                            <option>Adopted</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Description (Personality & Info)</label>
+                    <textarea id="editPuppyDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Replace Image (Optional)</label>
+                    <input type="file" id="editPuppyImage" accept="image/*">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" style="margin-top: 15px;">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Review Modal -->
+    <div id="editReviewModal" class="modal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);">
+        <div class="modal-content" style="background-color: #fefefe; margin: 10% auto; padding: 40px; border-radius: var(--radius-lg); width: 90%; max-width: 500px; box-shadow: var(--shadow-md); position: relative;">
+            <span class="close-review-modal" onclick="closeEditReviewModal()" style="color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h2 style="margin-bottom: 20px;">Edit Success Story</h2>
+            <form id="editReviewForm">
+                <input type="hidden" id="editReviewId">
+                <div class="form-group">
+                    <label>Reviewer Name</label>
+                    <input type="text" id="editReviewerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Dog Adopted</label>
+                    <input type="text" id="editDogName" required>
+                </div>
+                <div class="form-group">
+                    <label>Rating (1-5)</label>
+                    <select id="editRating">
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="2">2 Stars</option>
+                        <option value="1">1 Star</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Written Content</label>
+                    <textarea id="editReviewContent" rows="4" required></textarea>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Replace Family Image (Optional)</label>
+                    <input type="file" id="editReviewImage" accept="image/*">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" style="margin-top: 15px;">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

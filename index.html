@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ako Dachshund Haven | Dachshund Rescue & Adoption</title>
+    <meta name="description" content="Find your perfect low-rider. Ethical rescue, rehabilitation, and rehoming for Dachshunds in need.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🐾</span>
+                Ako Dachshund Haven
+            </a>
+            <ul class="nav-links">
+                <li><a href="#puppies">Available Puppies</a></li>
+                <li><a href="all-puppies.html">All Puppies</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#education">Resources</a></li>
+                <li><a href="#reviews">Success Stories</a></li>
+            </ul>
+            <a href="#donate" class="btn btn-primary nav-cta">Donate</a>
+            <button class="mobile-menu-toggle" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content fade-in-up">
+            <h1>Find Your Perfect <span>Low-Rider.</span></h1>
+            <p>Ethical rescue, rehabilitation, and rehoming for Dachshunds in need.</p>
+            <div class="hero-actions">
+                <a href="#puppies" class="btn btn-primary btn-large">Meet Our Puppies</a>
+                <a href="#mission" class="btn btn-outline btn-large">Our Mission</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Pups Section -->
+    <section id="puppies" class="featured-pups section-padding">
+        <div class="container text-center">
+            <h2 class="section-title">Waiting For You</h2>
+            <p class="section-subtitle">Meet our latest rescues looking for their forever homes.</p>
+            
+            <div class="pup-grid" id="dynamicPupGrid">
+                <!-- Javascript will populate the puppy cards from the API here -->
+                <p style="text-align: center; width: 100%;">Loading available puppies...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews section-padding" style="background-color: var(--clr-bg-light);">
+        <div class="container text-center">
+            
+            <div class="stats-banner" style="display: flex; justify-content: center; gap: 60px; margin-bottom: 50px; flex-wrap: wrap;">
+                <div>
+                    <h2 style="font-size: 3rem; color: var(--clr-primary); margin: 0;">1,200+</h2>
+                    <p style="text-transform: uppercase; letter-spacing: 2px; font-weight: 600; font-size: 0.85rem; color: var(--clr-text-muted);">Happy Adoptions</p>
+                </div>
+                <div>
+                    <h2 style="font-size: 3rem; color: var(--clr-primary); margin: 0;">500+</h2>
+                    <p style="text-transform: uppercase; letter-spacing: 2px; font-weight: 600; font-size: 0.85rem; color: var(--clr-text-muted);">5-Star Ratings</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">Success Stories</h2>
+            <p class="section-subtitle">Real families. Real love. See their journeys.</p>
+            
+            <div class="review-grid" id="dynamicReviewGrid">
+                <!-- Javascript will populate the review cards from the API here -->
+                <p style="text-align: center; width: 100%;">Loading success stories...</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Mission Section -->
+    <section id="mission" class="mission section-padding bg-light">
+        <div class="container split-layout">
+            <div class="split-text reveal">
+                <h2 class="section-title">Ethical Rehoming First.</h2>
+                <p>At Ako Dachshund Haven, we believe every Dachshund deserves a safe, loving environment. We don't just "sell" puppies—we meticulously vet, rehabilitate, and match our dogs with families equipped to handle their unique needs.</p>
+                <p>Our adoption process prioritizes the long-term well-being of the dog, ensuring a perfect fit rather than a quick placement.</p>
+                <a href="#process" class="btn btn-primary mt-4">Learn Our Process</a>
+            </div>
+            <div class="split-image reveal">
+                <!-- Fallback unsplash image since we only generated 3 images total -->
+                <img src="https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?q=80&w=800&auto=format&fit=crop" alt="Happy adopted dachshund with owner" class="rounded-image">
+            </div>
+                <img src="https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?q=80&w=800&auto=format&fit=crop" alt="Happy adopted dachshund with owner" class="rounded-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Adoption Process -->
+    <section id="process" class="education section-padding">
+        <div class="container text-center">
+            <h2 class="section-title">The Adoption Process</h2>
+            <p class="section-subtitle">How we ensure every match is a perfect, forever match.</p>
+
+            <div class="features-grid">
+                <!-- Step 1 -->
+                <div class="feature-box reveal" style="text-align: center;">
+                    <div class="feature-icon" style="font-size: 2.5rem; color: var(--clr-primary); margin-bottom: 10px;">1</div>
+                    <h3 style="margin-bottom: 15px;">Application & Reservation</h3>
+                    <p>Submit your verified details and a $300 deposit to secure your intent for a specific available puppy.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="feature-box reveal" style="transition-delay: 0.1s; text-align: center;">
+                    <div class="feature-icon" style="font-size: 2.5rem; color: var(--clr-primary); margin-bottom: 10px;">2</div>
+                    <h3 style="margin-bottom: 15px;">Interview & Vet Check</h3>
+                    <p>We review your home environment and call your veterinary references to ensure a safe future.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="feature-box reveal" style="transition-delay: 0.2s; text-align: center;">
+                    <div class="feature-icon" style="font-size: 2.5rem; color: var(--clr-primary); margin-bottom: 10px;">3</div>
+                    <h3 style="margin-bottom: 15px;">Welcome Home</h3>
+                    <p>Once approved, the remaining balance is paid, and you bring your new best friend home!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breed Education -->
+    <section id="education" class="education section-padding">
+        <div class="container text-center">
+            <h2 class="section-title">Is a Dachshund Right For You?</h2>
+            <p class="section-subtitle">Understanding the breed is the first step to successful adoption.</p>
+
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-box reveal">
+                    <div class="feature-icon">🦴</div>
+                    <h3>Spinal Health (IVDD)</h3>
+                    <p>Dachshunds are prone to back issues. Proper lifting and limiting stairs/jumping are critical for lifelong health.</p>
+                    <a href="#" class="link-arrow">Read Back Safety Guide</a>
+                </div>
+                <!-- Feature 2 -->
+                <div class="feature-box reveal" style="transition-delay: 0.1s;">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Stubborn but Loyal</h3>
+                    <p>They are incredibly affectionate but bred to hunt badges independently. Patience and positive reinforcement are key.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="feature-box reveal" style="transition-delay: 0.2s;">
+                    <div class="feature-icon">🎾</div>
+                    <h3>Activity Needs</h3>
+                    <p>Moderate daily exercise keeps their muscles strong to support their long backs, preventing obesity and injury.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section id="donate" class="cta-banner section-padding text-center">
+        <div class="container reveal">
+            <h2>Support Our Cause</h2>
+            <p>Can't adopt right now? You can still make a massive difference. Your donations fund critical veterinary care and foster supplies.</p>
+            <a href="#donate" class="btn btn-primary btn-large mt-4">Donate Today</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo footer-logo">🐾 Ako Dachshund Haven</a>
+                <p>Dedicated rescue and rehabilitation for Dachshunds in need.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#puppies">Available Dogs</a></li>
+                    <li><a href="#process">Adoption Process</a></li>
+                    <li><a href="#education">Breed 101</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Join the Pack</h4>
+                <p>Subscribe for updates on new arrivals and success stories.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ako Dachshund Haven. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Premium Split-Layout Application Modal -->
+    <div id="applicationModal" class="modal">
+        <div class="modal-content premium-modal">
+            <span class="close-modal">&times;</span>
+            <div class="modal-grid">
+                
+                <!-- Left Side: Summary & Fee -->
+                <div class="modal-blueprint">
+                    <span class="blueprint-badge">Secure Portal</span>
+                    <h2 style="margin-top: 15px; margin-bottom: 5px; font-size: 2.2rem; color: var(--clr-primary);"><span id="modalIntent">Reserve</span> Intent</h2>
+                    <p style="color: var(--clr-text-main); font-size: 1.1rem;">You are beginning the verified adoption process for <strong id="modalPuppyName"></strong>.</p>
+                    <span id="modalPuppyId" style="display:none;"></span>
+                    
+                    <div class="fee-card mt-4">
+                        <p style="margin-bottom: 5px; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; color: var(--clr-text-muted);">Required Reservation Deposit</p>
+                        <h3 style="font-size: 2.5rem; margin: 0; color: var(--clr-secondary);">$300.00</h3>
+                        <p style="font-size: 0.85rem; margin-top: 10px; opacity: 0.8;">This standard flat fee secures your placement ahead of all other future applicants.</p>
+                    </div>
+                </div>
+
+                <!-- Right Side: Application Fields -->
+                <div class="modal-form-area">
+                    <form id="adoptionForm">
+                        <div class="form-group premium-input">
+                            <label>Full Name</label>
+                            <input type="text" id="clientName" placeholder="Jane Doe" required>
+                        </div>
+                        <div class="form-group premium-input">
+                            <label>Email Address</label>
+                            <input type="email" id="clientEmail" placeholder="jane@example.com" required>
+                        </div>
+                        <div class="form-group premium-input">
+                            <label>Phone Number</label>
+                            <input type="tel" id="clientPhone" placeholder="(555) 123-4567" required>
+                        </div>
+                        <div class="form-group premium-input">
+                            <label>Home Type</label>
+                            <select id="clientHome">
+                                <option>House (Fenced Yard)</option>
+                                <option>House (No Yard)</option>
+                                <option>Apartment</option>
+                            </select>
+                        </div>
+                        <div class="form-group premium-input">
+                            <label>Why this Dachshund?</label>
+                            <textarea id="clientReason" rows="2" placeholder="Tell us about the home they will have..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full premium-btn mt-4">Pay $300 & Secure Reservation</button>
+                        <p style="text-align: center; font-size: 0.8rem; color: var(--clr-text-muted); margin-top: 15px;">🔒 256-bit encrypted secure checkout</p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
